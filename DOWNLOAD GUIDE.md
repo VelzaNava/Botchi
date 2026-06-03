@@ -1,108 +1,146 @@
-# How to Download Velz Botchi
-
-No experience needed. Just follow the steps below.
+# How to Download & Open Velz Botchi
 
 ---
 
-## Step 1 — Open the download page
+## Part 1 — Downloading it
 
-Click this link or paste it into your browser:
+**1.** Open your browser (Chrome, Edge, Firefox, anything)
 
-**https://github.com/VelzaNava/Botchi/releases**
-
----
-
-## Step 2 — Find the latest release
-
-You'll see a page that looks like this:
-
+**2.** Go to this link:
 ```
-Velz Botchi v1.2.0
-───────────────────
-Assets
-  📦 VelzBotchi-v1.2.0.zip      ← click this
-  Source code (zip)
-  Source code (tar.gz)
+https://github.com/VelzaNava/Botchi/releases
 ```
 
-Click the **.zip file** (the one that says VelzBotchi, not "Source code").
-It will start downloading. Your browser might ask where to save it — just save it anywhere, like your Desktop or Downloads folder.
-
----
-
-## Step 3 — Open the zip
-
-Go to where you saved the zip file.
-
-**Right-click** on it → click **"Extract All..."**
-
-![extract all]
-
-A window will pop up asking where to extract. Just click **Extract** — it will create a new folder in the same place.
-
----
-
-## Step 4 — Open the folder
-
-Open the folder that was just created. It should be named something like `VelzBotchi-v1.2.0`.
-
-Inside you'll see another folder called **`VelzBotchi`**. Open that too.
-
-You should now see a bunch of files including one called **`VelzBotchi.exe`**.
-
----
-
-## Step 5 — Run the app
-
-Double-click **`VelzBotchi.exe`**.
-
-> **Windows might show a warning** that says something like
-> *"Windows protected your PC"* or *"Unknown publisher"*.
-> This is normal for apps that aren't from the Microsoft Store.
->
-> Click **"More info"** → then click **"Run anyway"**.
-
-The app will open. That's it — you're done!
-
----
-
-## What the app can do
-
-| Tab | What it does |
-|-----|-------------|
-| 📥 Download | Paste a YouTube, Twitch, or X/Twitter link and download it |
-| ✂️ Clip | Trim any video — set a start and end time |
-| 📝 Subtitles | Pull captions from a URL or generate them from a local file |
-| 🔧 Repair | Fix a corrupted or broken video file |
-
----
-
-## The app won't open / something looks wrong
-
-- **"VelzBotchi.exe is not recognized"** — make sure you extracted the zip first. Don't try to run the exe from inside the zip.
-- **Nothing happens when I double-click** — right-click the exe → **"Run as administrator"** and try again.
-- **A black window flashes and closes** — same fix, right-click → Run as administrator.
-- **The Download tab gives an error** — make sure you have an internet connection.
-
----
-
-## Do I need to install anything?
-
-**No.** Everything the app needs is already inside the folder. You don't need Python, FFmpeg, or anything else.
-
-The only exception is the **Subtitles transcription** feature (generating subtitles from a local file). If you want that, open Command Prompt and run:
+**3.** You will see a page like this:
 
 ```
-pip install openai-whisper
+┌─────────────────────────────────────────┐
+│  🏷 v1.2.0  ← the latest version        │
+│  Velz Botchi v1.2.0                     │
+│                                         │
+│  Assets                                 │
+│  📦 VelzBotchi-v1.2.0.zip   ← CLICK THIS│
+│     Source code (zip)                   │
+│     Source code (tar.gz)                │
+└─────────────────────────────────────────┘
 ```
 
-Everything else works out of the box.
+Click the **VelzBotchi zip file** — the one that starts with VelzBotchi.
+Do NOT click "Source code". That's not the app, that's just the raw files.
+
+**4.** Your browser will download the file.
+You might see a bar at the bottom or top of your browser showing the download.
+Wait for it to finish.
 
 ---
 
-## Can I move the folder?
+## Part 2 — Opening the zip
 
-Yes, you can move the `VelzBotchi` folder anywhere you like — your Desktop, Documents, an external drive, whatever. Just keep all the files inside it together. Don't move just the exe on its own.
+**5.** Find the file you just downloaded.
+It's probably in your **Downloads** folder.
+It will be named something like `VelzBotchi-v1.2.0.zip`
+
+**6.** **Right-click** on the zip file.
+
+**7.** Click **"Extract All..."**
+
+```
+┌──────────────────────────┐
+│  Open                    │
+│  Extract All...   ← THIS │
+│  Send to          ▶      │
+│  Cut                     │
+│  Copy                    │
+└──────────────────────────┘
+```
+
+**8.** A small window pops up asking where to extract.
+Just click **Extract** — don't change anything.
+
+```
+┌────────────────────────────────────────┐
+│  Extract Compressed (Zipped) Folders   │
+│                                        │
+│  Files will be extracted to:           │
+│  C:\Users\You\Downloads\VelzBotchi     │
+│                                        │
+│              [ Extract ]  ← click this │
+└────────────────────────────────────────┘
+```
+
+**9.** A new folder appears in the same place as the zip.
+Open that folder.
+
+---
+
+## Part 3 — Running the app
+
+**10.** Inside the folder you'll see a file called **VelzBotchi.exe**
+It might have an icon on it.
+
+Double-click it.
+
+**11.** Windows will probably show you this warning:
+
+```
+┌──────────────────────────────────────┐
+│  Windows protected your PC           │
+│                                      │
+│  Microsoft Defender SmartScreen      │
+│  prevented an unrecognized app from  │
+│  starting.                           │
+│                                      │
+│            [ More info ]  ← click    │
+└──────────────────────────────────────┘
+```
+
+Click **"More info"**
+
+**12.** Then you'll see this:
+
+```
+┌──────────────────────────────────────┐
+│  Windows protected your PC           │
+│                                      │
+│  App: VelzBotchi.exe                 │
+│  Publisher: Unknown publisher        │
+│                                      │
+│  [ Don't run ]   [ Run anyway ] ← THIS
+└──────────────────────────────────────┘
+```
+
+Click **"Run anyway"**
+
+**13.** The app opens. You're done! ✅
+
+---
+
+## Important — don't do this
+
+❌ Don't try to open the exe while it's still inside the zip.
+You have to extract first, then open.
+
+❌ Don't move just the exe file somewhere else.
+The whole folder needs to stay together or it won't work.
+
+✅ You CAN move the entire folder anywhere you want — Desktop, Documents, etc.
+Just keep everything inside it together.
+
+---
+
+## Something went wrong?
+
+**The exe doesn't do anything when I double-click it**
+→ Right-click it → **"Run as administrator"**
+
+**I don't see "Extract All" when I right-click**
+→ Try double-clicking the zip instead, then drag the folder inside it out somewhere
+
+**The app opens but immediately closes**
+→ Right-click the exe → **"Run as administrator"**
+
+**I can't find the downloaded file**
+→ Open your browser and press **Ctrl + J** — this shows your recent downloads
 
 ---
 
