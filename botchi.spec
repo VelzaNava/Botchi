@@ -1,36 +1,52 @@
 # -*- mode: python ; coding: utf-8 -*-
 # PyInstaller spec for Velz Botchi
-# Build: python -m PyInstaller botchi.spec --clean
+# Usage: python -m PyInstaller botchi.spec --clean
 #
-# This produces a LITE build — Download, Clip, and Repair work fully.
-# Subtitles via Whisper are excluded to keep the file size reasonable
-# (~150-400 MB instead of 3-5 GB with torch).
-# Users who want Whisper can install it separately with:
-#   pip install openai-whisper
+# Produces a LITE build — Download, Clip, and Repair are fully self-contained.
+# Subtitles via Whisper are excluded to keep size reasonable (~150-400 MB).
+# Users who want Whisper can install it separately: pip install openai-whisper
+#
+# FFmpeg and assets are embedded automatically — the user just
+# unzips and double-clicks VelzBotchi.exe, nothing else needed.
 
+import os
 from PyInstaller.utils.hooks import collect_data_files
 
 block_cipher = None
 
-# ── Collect asset files from packages that need them ─────────────────────────
+# ── Data files from packages ──────────────────────────────────────────────────
 datas = []
-datas += collect_data_files('customtkinter')   # themes, images, fonts
+datas += collect_data_files('customtkinter')   # themes, fonts, images
 
 try:
-    datas += collect_data_files('tkinterdnd2')  # DnD DLLs
+    datas += collect_data_files('tkinterdnd2')  # drag-and-drop support
 except Exception:
     pass
 
 try:
-    datas += collect_data_files('whisper')      # whisper vocab files (full build only)
+    datas += collect_data_files('whisper')      # vocab files (only if whisper installed)
 except Exception:
     pass
+
+# Bundle the assets folder (icons etc.)
+if os.path.isdir('assets'):
+    datas += [('assets', 'assets')]
+
+# ── Binaries: embed FFmpeg so the user needs nothing extra ────────────────────
+binaries = []
+if os.path.isfile('ffmpeg/bin/ffmpeg.exe'):
+    binaries += [
+        ('ffmpeg/bin/ffmpeg.exe',  'ffmpeg/bin'),
+        ('ffmpeg/bin/ffprobe.exe', 'ffmpeg/bin'),
+    ]
+else:
+    print("[!] ffmpeg/bin/ffmpeg.exe not found — users will need ffmpeg on PATH")
 
 # ── Analysis ──────────────────────────────────────────────────────────────────
 a = Analysis(
     ['main.py'],
     pathex=['.'],
-    binaries=[],
+    binaries=binaries,
     datas=datas,
     hiddenimports=[
         'customtkinter',
@@ -42,7 +58,7 @@ a = Analysis(
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
-    # Exclude the heavy ML stack — keeps the lite build small
+    # Exclude heavy ML stack for the lite build — keeps size ~150-400 MB
     excludes=[
         'torch', 'torchvision', 'torchaudio',
         'whisper',
@@ -61,7 +77,7 @@ a = Analysis(
 
 pyz = PYZ(a.pure, a.zipped_data, cipher=block_cipher)
 
-# ── Executable ────────────────────────────────────────────────────────────────
+# ── Exe ───────────────────────────────────────────────────────────────────────
 exe = EXE(
     pyz,
     a.scripts,
@@ -72,15 +88,15 @@ exe = EXE(
     bootloader_ignore_signals=False,
     strip=False,
     upx=True,
-    console=False,               # no terminal window
+    console=False,         # no black terminal window
     disable_windowed_traceback=False,
     target_arch=None,
     codesign_identity=None,
     entitlements_file=None,
-    icon='assets/icon.ico',      # set your icon here
+    icon='assets/icon.ico' if os.path.isfile('assets/icon.ico') else None,
 )
 
-# ── Collect into a folder (not onefile — faster startup) ─────────────────────
+# ── Collect into a folder (faster startup than onefile) ───────────────────────
 coll = COLLECT(
     exe,
     a.binaries,

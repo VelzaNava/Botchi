@@ -9,8 +9,8 @@ a small desktop app for downloading, clipping, and subtitling video content. bui
 - **📥 download** — paste a YouTube, Twitch, or X/Twitter URL and pick your quality. opens a picker after probing the video so you choose exactly which resolution (or audio only) you want
 - **✂️ clip** — trim any local video by start/end time. fast stream copy (instant) or quality re-encode (frame-accurate). can also extract audio as MP3
 - **📝 subtitles** — two paths:
-  - pull native captions straight from a URL via yt-dlp (no AI, instant)
-  - transcribe a local file with Whisper (offline, works on anything). supports Japanese, English, Filipino (Tagalog), Korean, Chinese, Spanish, French, and auto-detect
+  - pull native captions straight from a URL via yt-dlp (instant, no processing)
+  - transcribe a local file offline — supports Japanese, English, Filipino (Tagalog), Korean, Chinese, Spanish, French, and auto-detect
 - **🔧 repair** — fix a broken or corrupted video file. three modes: quick remux, rebuild the container index, or full re-encode
 
 ---
@@ -21,7 +21,7 @@ head to the [**Releases**](https://github.com/VelzaNava/Botchi/releases) page to
 
 just download, unzip, and double-click `VelzBotchi.exe` — no installation needed.
 
-> the lite release includes Download, Clip, and Repair. for the Subtitles tab (Whisper transcription) install openai-whisper separately:
+> the lite release includes Download, Clip, and Repair fully. for the Subtitles transcription tab, install the transcription engine separately:
 > ```
 > pip install openai-whisper
 > ```
@@ -89,6 +89,6 @@ velzbotchi/
 
 ## notes
 
-- whisper models download on first use into a `models/` folder next to the script. the smallest one (`base`) is ~145 MB, the best one (`large-v3`) is ~3 GB
-- native caption fetching only works on platforms that have them. if nothing's found the app tells you and suggests using Whisper instead
+- transcription models download on first use into a `models/` folder next to the script. the smallest one is ~145 MB, the most accurate one is ~3 GB
+- native caption fetching only works on platforms that have them. if nothing's found the app tells you and suggests using the transcription tab instead
 - after a download, the file is automatically queued in both the Clip and Subtitles tabs so you don't have to pick it again

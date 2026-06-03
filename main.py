@@ -694,7 +694,7 @@ class VelzBotchi:
         tagline.pack(fill="x", padx=16, pady=(14, 0))
         ctk.CTkLabel(tagline, text="turn any clip into subtitles",
                      font=("Segoe UI", 13, "bold"), text_color=PINK).pack(side="left")
-        ctk.CTkLabel(tagline, text="  — powered by Whisper, offline & local",
+        ctk.CTkLabel(tagline, text="  — works offline on any video or audio file",
                      font=_FONT_SMALL, text_color=MUTED).pack(side="left")
 
         # Step 1 – Source file
@@ -995,7 +995,9 @@ class VelzBotchi:
 
     def do_subtitles(self):
         if not HAS_WHISPER:
-            messagebox.showerror("Whisper Missing", "openai-whisper is not installed.")
+            messagebox.showerror(
+                "Transcription unavailable",
+                "openai-whisper is not installed.\n\nRun:  pip install openai-whisper")
             return
         if not self._sub_input or not os.path.exists(self._sub_input):
             self._set_status(self.sub_status_lbl, "Select or download a file first")
@@ -1034,7 +1036,7 @@ class VelzBotchi:
                 opts["language"] = "es"
             elif lang == "French":
                 opts["language"] = "fr"
-            # Auto-detect: no language key → Whisper auto-detects
+            # Auto-detect: no language key set, model figures it out
 
             ffmpeg  = get_ffmpeg()
             ffprobe = get_ffprobe()
@@ -1143,7 +1145,7 @@ class VelzBotchi:
                 self.root.after(0, lambda: messagebox.showinfo(
                     "No captions",
                     "This video has no native or auto-generated captions in the "
-                    "chosen language(s).\n\nTry downloading the file and using Whisper instead."))
+                    "chosen language(s).\n\nTry downloading the file and using the Subtitles tab instead."))
                 return
 
             self._finish_bar(self.sub_bar)
