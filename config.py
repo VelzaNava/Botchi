@@ -5,7 +5,7 @@ from pathlib import Path
 
 APP_NAME = "Botchi"
 APP_TITLE = "Velz Botchi"
-APP_VERSION = "1.0.0"
+APP_VERSION = "1.2.0"
 
 
 def _resolve_base() -> Path:

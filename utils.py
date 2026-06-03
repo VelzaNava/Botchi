@@ -2,6 +2,7 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 from typing import Callable, Optional, Tuple
 
@@ -143,4 +144,49 @@ def _make_blank_icon():
         img = Image.new("RGBA", (1, 1), (0, 0, 0, 0))
         return ctk.CTkImage(light_image=img, dark_image=img, size=(1, 1))
     except Exception:
+        return None
+
+
+def open_folder(path: str) -> None:
+    """Open path (file or folder) in the system file explorer."""
+    p = Path(path)
+    folder = p.parent if p.is_file() else p
+    try:
+        if sys.platform == "win32":
+            os.startfile(str(folder))
+        elif sys.platform == "darwin":
+            subprocess.Popen(["open", str(folder)])
+        else:
+            subprocess.Popen(["xdg-open", str(folder)])
+    except Exception:
+        pass
+
+
+def get_clipboard_url(tk_root) -> str:
+    """Return clipboard text if it looks like a URL, else empty string."""
+    try:
+        text = tk_root.clipboard_get().strip()
+        if text.startswith(("http://", "https://")):
+            return text
+    except Exception:
+        pass
+    return ""
+
+
+def parse_time_str(s: str) -> Optional[float]:
+    """Parse '1:23:45', '1:23', '90', '90.5' into float seconds.
+
+    Returns None if the string cannot be parsed.
+    """
+    s = s.strip()
+    if not s:
+        return None
+    try:
+        parts = s.split(":")
+        if len(parts) == 3:
+            return int(parts[0]) * 3600 + int(parts[1]) * 60 + float(parts[2])
+        if len(parts) == 2:
+            return int(parts[0]) * 60 + float(parts[1])
+        return float(s)
+    except (ValueError, IndexError):
         return None

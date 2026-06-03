@@ -139,11 +139,17 @@ def quality_ydl_opts(downloads_dir: str, ffmpeg_bin: str,
             "preferredquality": "320",
         }]
     elif quality == "best":
-        base["format"] = "bestvideo[ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]/best"
+        base["format"] = (
+            "bestvideo[ext=mp4][vcodec^=avc]+bestaudio[ext=m4a]/"
+            "bestvideo[ext=mp4][vcodec!^=av01]+bestaudio[ext=m4a]/"
+            "bestvideo[ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]/best"
+        )
         base["merge_output_format"] = "mp4"
     else:
         h = int(quality)
         base["format"] = (
+            f"bestvideo[height<={h}][ext=mp4][vcodec^=avc]+bestaudio[ext=m4a]/"
+            f"bestvideo[height<={h}][ext=mp4][vcodec!^=av01]+bestaudio[ext=m4a]/"
             f"bestvideo[height<={h}][ext=mp4]+bestaudio[ext=m4a]/"
             f"bestvideo[height<={h}]+bestaudio/best[height<={h}]/best"
         )
@@ -220,3 +226,74 @@ def whisper_model_name(choice: str) -> str:
     if "Balanced" in choice:
         return "small"
     return "large-v3"
+
+
+# Clip pipeline
+
+def clip_video(
+    input_path: str,
+    output_path: str,
+    start_sec: float,
+    end_sec: Optional[float],
+    audio_only: bool,
+    fast_mode: bool,
+    log: Callable[[str], None] = print,
+    ffmpeg_exe: str = "ffmpeg",
+) -> Tuple[bool, str]:
+    """Trim input_path to [start_sec, end_sec) and write to output_path.
+
+    end_sec=None means clip to end of file.
+    fast_mode uses stream copy (instant, keyframe-aligned cuts).
+    audio_only extracts MP3 regardless of fast_mode.
+    """
+    if not os.path.exists(input_path):
+        return False, f"File not found: {input_path}"
+
+    duration = (end_sec - start_sec) if end_sec is not None else None
+
+    cmd = [ffmpeg_exe, "-y"]
+
+    if fast_mode and not audio_only:
+        cmd += ["-ss", str(start_sec)]
+        if duration is not None:
+            cmd += ["-t", str(duration)]
+        cmd += ["-i", input_path, "-c", "copy"]
+    else:
+        cmd += ["-i", input_path, "-ss", str(start_sec)]
+        if duration is not None:
+            cmd += ["-t", str(duration)]
+        if audio_only:
+            cmd += ["-vn", "-c:a", "libmp3lame", "-q:a", "2"]
+        else:
+            cmd += ["-c:v", "libx264", "-preset", "fast", "-crf", "18",
+                    "-c:a", "aac", "-b:a", "192k", "-movflags", "faststart"]
+
+    cmd.append(output_path)
+    log(f"$ {' '.join(cmd)}")
+
+    try:
+        NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+        proc = subprocess.Popen(
+            cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            text=True, creationflags=NO_WINDOW,
+        )
+        interesting = ("error", "warning", "frame=", "time=", "size=", "corrupt")
+        for line in proc.stdout:
+            line = line.strip()
+            if line and any(kw in line.lower() for kw in interesting):
+                log(line[-100:] if len(line) > 100 else line)
+        proc.wait()
+    except FileNotFoundError:
+        return False, f"FFmpeg not found: {ffmpeg_exe}"
+    except Exception as exc:
+        return False, str(exc)
+
+    if proc.returncode == 0 and os.path.exists(output_path):
+        kb = os.path.getsize(output_path) // 1024
+        return True, f"Saved {kb:,} KB → {output_path}"
+
+    if os.path.exists(output_path) and os.path.getsize(output_path) > 0:
+        kb = os.path.getsize(output_path) // 1024
+        return True, f"Partial output ({kb:,} KB) → {output_path}"
+
+    return False, f"FFmpeg exited with code {proc.returncode}"

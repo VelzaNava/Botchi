@@ -14,6 +14,11 @@ Downloads/
 Subtitles/
 Repaired/
 
+# build output
+dist/
+build/
+*.spec.bak
+
 # temp/os junk
 *.tmp
 .DS_Store
