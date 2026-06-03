@@ -54,7 +54,7 @@ except ImportError:
 
 try:
     import whisper
-    HAS_WHISPER = True
+    HAS_WHISPER = callable(getattr(whisper, "load_model", None))
 except ImportError:
     HAS_WHISPER = False
 

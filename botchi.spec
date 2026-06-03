@@ -23,10 +23,9 @@ try:
 except Exception:
     pass
 
-try:
-    datas += collect_data_files('whisper')      # vocab files (only if whisper installed)
-except Exception:
-    pass
+# NOTE: do NOT collect whisper data files here.
+# Doing so creates an empty whisper/ folder in _internal which tricks Python
+# into importing it as a blank namespace package instead of the real package.
 
 # Bundle the assets folder (icons etc.)
 if os.path.isdir('assets'):
